@@ -139,3 +139,9 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
   .pager, .pager-links { flex-wrap: wrap; gap: 8px; }
   .login-wrap, .login-card, .auth-card { margin-left: auto; margin-right: auto; }
 }
+@media (max-width: 640px) {
+  .nav, .topnav { scrollbar-width: none; }
+  .nav::-webkit-scrollbar, .topnav::-webkit-scrollbar { display: none; }
+  .page-head, .pagehead { flex-direction: column; align-items: stretch; }
+  .page-head form, .pagehead form { width: 100%; }
+}
