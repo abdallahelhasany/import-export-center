@@ -107,3 +107,35 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 .error-code{font-size:48px;font-weight:600;color:var(--brand);letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
 .error-page h1{font-size:22px;margin:4px 0 8px}
 .error-page .btn{margin-top:20px}
+
+/* ---------- phone layout (added for the live demo) ---------- */
+@media (max-width: 640px) {
+  html { -webkit-text-size-adjust: 100%; }
+  main, .wrap, .shell, .container { overflow-wrap: break-word; }
+  td, th { overflow-wrap: normal; word-break: normal; min-width: 96px; }
+  td:first-child { min-width: 130px; }
+  main, .wrap, .shell, .container { padding-left: 16px !important; padding-right: 16px !important; }
+  .site-header .inner, .topbar, .topbar-inner, .header-row { flex-wrap: wrap; height: auto; min-height: 0; gap: 6px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .site-header .inner, .topbar { padding-left: 16px; padding-right: 16px; }
+  .topbar-inner { padding-left: 0; padding-right: 0; }
+  .nav, .topnav { display: flex !important; order: 5; flex: 0 0 100%; width: 100%; margin-left: 0; gap: 4px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .nav a, .topnav a { white-space: nowrap; padding: 10px 12px; }
+  .userbox, .user { margin-left: auto; }
+  .grid, .grid-2, .grid-3, .grid-4, .grid-main, .grid-detail, .cols-2, .cols-3, .cols-4, .cols-6, .split, .checks { grid-template-columns: minmax(0, 1fr) !important; }
+  .stats { grid-template-columns: minmax(0, 1fr) 1fr; }
+  .page-head, .pagehead { align-items: stretch; }
+  .card-head { flex-wrap: wrap; }
+  .btn, button, input, select, textarea { min-height: 44px; font-size: 16px; }
+  .inline-form { flex-wrap: wrap; width: 100%; }
+  .inline-form input { width: 100%; flex: 1 1 100%; }
+  .row { flex-direction: column; align-items: stretch; }
+  table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .table-wrap, .table-scroll { max-width: 100%; }
+  dl.facts { grid-template-columns: 1fr; gap: 2px; }
+  dl.facts dd { margin-bottom: 8px; }
+  .timeline li { grid-template-columns: 1fr; gap: 2px; }
+  pre, code { white-space: pre-wrap; word-break: break-word; }
+  img, svg { max-width: 100%; height: auto; }
+  .pager, .pager-links { flex-wrap: wrap; gap: 8px; }
+  .login-wrap, .login-card, .auth-card { margin-left: auto; margin-right: auto; }
+}

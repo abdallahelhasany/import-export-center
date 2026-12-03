@@ -28,6 +28,8 @@
     "DB_DATABASE": "/tmp/database.sqlite",
     "VIEW_COMPILED_PATH": "/tmp/storage/framework/views",
     "SESSION_SECURE_COOKIE": "true",
-    "APP_URL": "https://import-export-center.vercel.app"
+    "APP_URL": "https://import-export-center.vercel.app",
+    "APP_SERVICES_CACHE": "/tmp/vercel-bootstrap/cache/services.php",
+    "APP_PACKAGES_CACHE": "/tmp/vercel-bootstrap/cache/packages.php"
   }
 }
