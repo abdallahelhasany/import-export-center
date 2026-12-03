@@ -1,0 +1,10 @@
+node_modules
+vendor
+tests
+.github
+*.md
+!README.md
+.env
+.env.example
+public/index.php
+public/.htaccess

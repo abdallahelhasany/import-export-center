@@ -29,3 +29,5 @@ Thumbs.db
 /database/*.sqlite-*
 /storage/logs
 /storage/app/private/imports
+.vercel
+.env*
