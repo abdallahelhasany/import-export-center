@@ -287,6 +287,24 @@ class ImportFlowTest extends TestCase
         $this->assertSame('الإضاءة', Product::query()->where('sku', 'AR-1')->value('category'));
     }
 
+    public function test_a_semicolon_file_whose_quoted_header_holds_commas_keeps_its_columns(): void
+    {
+        $path = tempnam(sys_get_temp_dir(), 'csv-');
+        file_put_contents($path, "\"SKU\";\"Name, full, legal name\";\"Price, list\"\n\"Q-1\";\"Lamp, big\";\"9.50\"\n");
+        $file = new UploadedFile($path, 'quoted-header.csv', 'text/csv', null, true);
+
+        $run = $this->queuedRun($file, mapping: ['sku' => 0, 'name' => 1, 'price' => 2]);
+
+        $this->assertSame(';', $run->delimiter);
+        $this->assertSame(['SKU', 'Name, full, legal name', 'Price, list'], $run->headers);
+
+        $this->drain($run);
+
+        $product = Product::query()->where('sku', 'Q-1')->firstOrFail();
+        $this->assertSame('Lamp, big', $product->name);
+        $this->assertSame('9.50', $product->price);
+    }
+
     public function test_skus_are_normalised_so_case_differences_do_not_duplicate(): void
     {
         $this->drain($this->queuedRun($this->csvFile([self::HEADER, ['abc-1', 'Lower', 'Kitchen', '5.00', '1', 'yes']])));

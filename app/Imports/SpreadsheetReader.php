@@ -25,23 +25,104 @@ final class SpreadsheetReader
 
     public static function detectDelimiter(string $path): string
     {
-        $handle = fopen($path, 'rb');
-        $line = $handle ? (string) fgets($handle, 8192) : '';
-        if ($handle) {
-            fclose($handle);
+        $lines = self::firstLines($path);
+
+        if ($lines === []) {
+            return ',';
         }
 
-        $best = ',';
-        $bestCount = 0;
+        // The header decides on its own, counting only separators outside quoted
+        // cells: "Name, full";SKU;Price is semicolon separated even though the
+        // quoted header holds two commas. When the header shows no separator at
+        // all, the rows under it are the next best evidence.
+        $header = array_shift($lines);
+
+        return self::bestDelimiter([$header]) ?? self::bestDelimiter($lines) ?? ',';
+    }
+
+    /**
+     * The separator that appears on every one of these lines, most often in total.
+     *
+     * @param  list<string>  $lines
+     */
+    private static function bestDelimiter(array $lines): ?string
+    {
+        if ($lines === []) {
+            return null;
+        }
+
+        $best = null;
+        $bestTotal = 0;
+
         foreach ([',', ';', "\t", '|'] as $candidate) {
-            $count = substr_count($line, $candidate);
-            if ($count > $bestCount) {
+            $total = 0;
+
+            foreach ($lines as $line) {
+                $count = substr_count(self::unquoted($line), $candidate);
+
+                if ($count === 0) {
+                    continue 2;
+                }
+
+                $total += $count;
+            }
+
+            if ($total > $bestTotal) {
                 $best = $candidate;
-                $bestCount = $count;
+                $bestTotal = $total;
             }
         }
 
         return $best;
+    }
+
+    /**
+     * @return list<string>
+     */
+    private static function firstLines(string $path, int $limit = 10): array
+    {
+        $handle = @fopen($path, 'rb');
+
+        if ($handle === false) {
+            return [];
+        }
+
+        $lines = [];
+
+        try {
+            while (count($lines) < $limit && ($line = fgets($handle)) !== false) {
+                $line = rtrim($line, "\r\n");
+
+                if ($line !== '') {
+                    $lines[] = $line;
+                }
+            }
+        } finally {
+            fclose($handle);
+        }
+
+        return $lines;
+    }
+
+    /** The line with the contents of quoted cells removed. */
+    private static function unquoted(string $line): string
+    {
+        $out = '';
+        $quoted = false;
+
+        foreach (str_split($line) as $char) {
+            if ($char === '"') {
+                $quoted = ! $quoted;
+
+                continue;
+            }
+
+            if (! $quoted) {
+                $out .= $char;
+            }
+        }
+
+        return $out;
     }
 
     /** @return list<string> */

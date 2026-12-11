@@ -6,7 +6,7 @@ Built by Abdallah Elhasany | عبدالله الحسني. Laravel 13, PHP 8.3, S
 
 ## What it does
 
-- **Upload** a `.csv` or `.xlsx` file (comma, semicolon, tab or pipe separated CSV is detected, UTF-8 with or without BOM).
+- **Upload** a `.csv` or `.xlsx` file (comma, semicolon, tab or pipe separated CSV is detected from the header, ignoring separators inside quoted cells, UTF-8 with or without BOM).
 - **Map columns** to product fields (SKU, name, category, price, stock, active). Headers are matched automatically; you can change any of them.
 - **Import in batches** through queued jobs. The run page shows rows done, failed and remaining and updates live.
 - **Validate every row.** A bad row never stops the run. The error report names the row, the column and the reason, and can be downloaded as CSV.
